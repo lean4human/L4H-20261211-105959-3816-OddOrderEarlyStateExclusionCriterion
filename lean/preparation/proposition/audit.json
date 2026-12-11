@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order one the ends coincide and every positive time satisfies the phase condition, so there is no first positive transfer time.",
+      "clause": "odd-order",
+      "conclusion": "The same equivalence is asserted at every admissible order and for every qualifying matrix.",
+      "definitions": "Twice the natural parameter plus three enumerates every odd dimension from three onward.",
+      "dependencies": "The finite initial segment indexing the rows and columns has the length of the matrix order.",
+      "hypotheses": "The order and the required real symmetric tridiagonal structure determine the Jacobi class.",
+      "nonvacuity": "Figure Two exhibits end transfer at order seven, which the parameterization includes.",
+      "quantifiers": "The natural parameter, the matrix of the resulting order and the time are universally quantified.",
+      "scope_and_credit": "Escobar and Garcia extend their seven-site conjecture to arbitrary odd order just after Conjecture Four dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero tests exclude diagonal and adjacent positions. The diagonal is real and subject to the overall hypotheses.",
+      "clause": "jacobi-class",
+      "conclusion": "These entry conditions specify the class of matrices covered by the spectral equivalence.",
+      "definitions": "Hermitian symmetry and zero imaginary parts give real symmetry. The zero tests enforce tridiagonality.",
+      "dependencies": "Equation One dot One describes real diagonal entries and positive adjacent couplings.",
+      "hypotheses": "The upper adjacent entries must be strictly positive. Symmetry gives the same positivity below the diagonal.",
+      "nonvacuity": "Strict adjacent positivity at order at least three ensures that the matrix is nonzero.",
+      "quantifiers": "The entrywise tests quantify over every pair of finite site indices.",
+      "scope_and_credit": "The frozen matrix class follows the Jacobi convention introduced by the authors on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is its own negative. The closure condition is independent of the order of spectral indices.",
+      "clause": "spectral-symmetry",
+      "conclusion": "The hypothesis applies to the same matrix whose positive eigenvalues enter the equivalence.",
+      "definitions": "The real eigenvalue list comes from the Hermitian witness and enumerates the spectrum.",
+      "dependencies": "The spectrum on page four clarifies the page two index expression, which omits the endpoints.",
+      "hypotheses": "Closure of the entire spectrum under negation is the required spectral symmetry.",
+      "nonvacuity": "Page four writes the seven-site symmetric spectrum as zero and three opposite pairs.",
+      "quantifiers": "For every spectral index there is an index whose eigenvalue is the negative of the first.",
+      "scope_and_credit": "The full-spectrum reading follows the authors’ usage and the fixed seven-site dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first site is zero and the last finite index is the order minus one.",
+      "clause": "endpoint-transfer",
+      "conclusion": "The phase identity defines transfer at the designated time and at each earlier candidate time.",
+      "definitions": "The evolution is the matrix exponential with negative imaginary coefficient. Its first column is the evolved first-site basis vector.",
+      "dependencies": "Equation One dot Two uses the same sign of the matrix exponential and a complex unit phase.",
+      "hypotheses": "At transfer, the phase factor occurs at the last site alone and the other coordinates vanish.",
+      "nonvacuity": "The displayed end-transfer example in Figure Two realizes the phase identity.",
+      "quantifiers": "A single real phase serves every coordinate of the evolved first-site basis vector.",
+      "scope_and_credit": "Definition One dot One and Remark One dot Two specify transfer between the terminal vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earlier-time exclusion considers positive times strictly below the designated time.",
+      "clause": "first-transfer-time",
+      "conclusion": "The same first transfer time bounds the open interval in the spectral equivalence.",
+      "definitions": "The first transfer is a positive transfer time with no strictly earlier positive transfer.",
+      "dependencies": "Definition One dot Three assumes an earliest positive transfer time when defining exclusion.",
+      "hypotheses": "Positivity, transfer at the designated time and exclusion of earlier positive transfer are separate hypotheses.",
+      "nonvacuity": "Theorem Three dot Two identifies the earliest transfer time for its seven-site family.",
+      "quantifiers": "Every real time strictly between zero and the designated time is tested for transfer.",
+      "scope_and_credit": "The first-time restriction implements the time window specified by Escobar and Garcia.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero and the transfer time are outside the domain of the early amplitude test.",
+      "clause": "no-early-exclusion",
+      "conclusion": "Negating the existence of a zero gives nonvanishing at every time in the interval.",
+      "definitions": "The inner product with the first basis vector selects the zero-row, zero-column entry of the evolution.",
+      "dependencies": "Equation One dot Four and the earlier evolution definition identify the amplitude and its zero condition.",
+      "hypotheses": "Early exclusion tests only times strictly inside the open interval before first transfer.",
+      "nonvacuity": "The open interval has positive length since the designated transfer time is strictly positive.",
+      "quantifiers": "The negation ranges over all real times with both strict bounds and a vanishing amplitude.",
+      "scope_and_credit": "Absence of early exclusion is the left side of the original conjecture and of its extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative eigenvalues lie outside the minimum. The minimum value is unique.",
+      "clause": "least-positive-eigenvalue",
+      "conclusion": "The witness value is the smallest positive eigenvalue used as the multiplier base.",
+      "definitions": "The witness positivity and lower-bound predicates select the minimum of the positive spectrum.",
+      "dependencies": "The list is finite and real, so the nonempty positive spectrum attains its minimum.",
+      "hypotheses": "The spectrum belongs to the same real symmetric Jacobi matrix and is closed under negation.",
+      "nonvacuity": "A positive adjacent entry makes the self-adjoint matrix nonzero. Its nonzero spectral value supplies a positive one by symmetry.",
+      "quantifiers": "The witness is a spectral index whose eigenvalue is compared with every strictly positive eigenvalue.",
+      "scope_and_credit": "Conjecture Four dot One explicitly uses the smallest positive eigenvalue as the divisor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Divisibility is tested only for positive eigenvalues. The least positive eigenvalue permits the multiplier one.",
+      "clause": "biconditional",
+      "conclusion": "Absence of early exclusion implies divisibility and divisibility implies absence of early exclusion.",
+      "definitions": "The integer is cast to the reals for equality with a real eigenvalue. Its positivity follows from that equality.",
+      "dependencies": "Both sides use the spectrum and first-site evolution of the same matrix and the designated first transfer time.",
+      "hypotheses": "The Jacobi, spectral symmetry and first-transfer hypotheses govern both implications.",
+      "nonvacuity": "The positive spectrum is finite and nonempty, so the base and the divisibility tests have actual inputs.",
+      "quantifiers": "Each positive eigenvalue has an integer witness and uses the same least positive eigenvalue as its base.",
+      "scope_and_credit": "The unnamed extension on page ten carries the full equivalence of the preceding conjecture to arbitrary odd order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80205d9b2d120ca42307a88b3d3e71608b7a91e9dfd663bb5b3c2bef268253ac",
+  "repository": "lean4human/L4H-20261211-105959-3816-OddOrderEarlyStateExclusionCriterion",
+  "reviewer_operation": "site-review-v5bXob4CI2u5xS9dYkv_ML9mMi5v7LS4WczKSSZejmk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean file account for the complete unnumbered extension on page ten of the fixed preprint. The eight clauses map the odd order and Jacobi entry conditions, full spectral symmetry, phase transfer, the first positive transfer time, nonvanishing before that time, the minimum of the positive spectrum and both directions of the integer-multiple criterion. The one-site boundary follows from the earliest-time premise. The fixed title page identifies Escobar and Garcia as authors and separately credits Minenkova as project advisor.",
+  "source_digest": "faef85eb7338450b072767b364af2af9c431b219f57974e127ffbfa5bafa7fc7",
+  "target_id": "proposition"
+}
