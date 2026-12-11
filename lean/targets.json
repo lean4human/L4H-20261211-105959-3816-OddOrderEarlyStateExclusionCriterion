@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-105959-3816-OddOrderEarlyStateExclusionCriterion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd integer $n\\ge 3$, let $J$ be any real symmetric tridiagonal $n\\times n$ matrix with strictly positive entries immediately above and below the diagonal. Suppose that the spectrum $\\sigma(J)$ is invariant under $\\lambda\\mapsto-\\lambda$ and that the first perfect state transfer from the first site to the last occurs at time $T>0$. Write $\\lambda_*=\\min\\bigl(\\sigma(J)\\cap(0,\\infty)\\bigr)$. Escobar and Garcia conjectured the equivalence\n$$\n\\bigl(\\forall \\tau\\in(0,T),\\ (e^{-\\mathrm{i}\\tau J})_{00}\\ne 0\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall \\lambda\\in\\sigma(J)\\cap(0,\\infty),\\ \\exists k\\in\\mathbb Z,\\ \\lambda=k\\lambda_*\\bigr).\n$$",
+          "title": "Escobar and Garcia’s early state exclusion conjecture for odd-order Jacobi matrices",
+          "value": "The conjecture asks whether the integer-multiple condition characterizes absence of early state exclusion throughout the whole odd-order class. An eleven-site counterexample violates sufficiency and distinguishes the extension from the true seven-site conjecture."
+        },
+        "zh": {
+          "statement": "对每个奇整数 $n\\ge 3$，取任意实对称三对角矩阵 $J\\in\\mathbb R^{n\\times n}$，要求紧邻主对角线的上下两条副对角线上的元素严格为正。假设谱 $\\sigma(J)$ 关于零对称，即在 $\\lambda\\mapsto-\\lambda$ 下不变，并且从首站点到末站点的首次完美态转移发生在时刻 $T>0$。记 $\\lambda_*=\\min\\bigl(\\sigma(J)\\cap(0,\\infty)\\bigr)$。埃斯科瓦尔与加西亚猜想下列等价关系成立：\n$$\n\\bigl(\\forall \\tau\\in(0,T),\\ (e^{-\\mathrm{i}\\tau J})_{00}\\ne 0\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall \\lambda\\in\\sigma(J)\\cap(0,\\infty),\\ \\exists k\\in\\mathbb Z,\\ \\lambda=k\\lambda_*\\bigr).\n$$",
+          "title": "埃斯科瓦尔与加西亚关于奇数阶雅可比矩阵的早期态排除猜想",
+          "value": "该猜想询问整数倍条件能否在所有奇数阶上刻画早期态排除的缺失。十一站点反例否定了充分性，而固定七站点的猜想成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mia G. Escobar",
+          "Valentin Garcia"
+        ],
+        "locator": "Section Four, page ten, in the paragraph immediately following Conjecture Four dot One. The definitions are in Section One, on pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Escobar and Garcia proposed the extension and list Anastasiia Minenkova as project advisor. The project dossier credits the later work by Escobar, Garcia and Minenkova with an eleven-site counterexample. 原文作者为埃斯科瓦尔与加西亚，米年科娃列为项目导师。项目档案将十一站点反例归于三人的后续论文。",
+        "revision": "338fbfb66166331d0fe9a2ce0b992f5220d3c918",
+        "sha256": "faef85eb7338450b072767b364af2af9c431b219f57974e127ffbfa5bafa7fc7"
+      },
+      "state": "preparing",
+      "target_digest": "6b7415b6f137a4dc6e58557ff0110a9d61d5bc45a8e17ce133cb617ce3023386"
+    }
+  }
 }
