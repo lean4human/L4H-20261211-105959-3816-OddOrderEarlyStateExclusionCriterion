@@ -24,6 +24,30 @@
           "value": "该猜想询问整数倍条件能否在所有奇数阶上刻画早期态排除的缺失。十一站点反例否定了充分性，而固定七站点的猜想成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The tested times are strictly between zero and first transfer and only strictly positive eigenvalues enter the spectral test. A one-site chain has end transfer at every positive time and hence no first positive transfer.",
+        "correspondence": {
+          "conclusion": "The first-site amplitude is nonzero throughout the open time interval exactly when all positive eigenvalues are integer multiples of the smallest positive eigenvalue.",
+          "correspondence": "The Lean matrix is Hermitian and entrywise real. The entry predicates give the stated Jacobi class. The first-column evolution, indexed eigenvalues and integer witnesses express the other clauses directly.",
+          "definitions": "Equation One dot One defines the Jacobi class. Equation One dot Two gives phase transfer between the ends. Definition One dot Three concerns a zero first-site amplitude strictly before the first transfer.",
+          "hypotheses": "The matrix is real symmetric tridiagonal with positive adjacent entries. The full spectrum is invariant under negation and the designated transfer time is the earliest positive end transfer.",
+          "reviewer": "site-review-v5bXob4CI2u5xS9dYkv_ML9mMi5v7LS4WczKSSZejmk",
+          "scope": "The universally quantified order ranges over every odd order with distinct ends. The fixed seven-site result occupies one specialization. The historical general conjecture retains both directions.",
+          "source_statement": "The authors extend Conjecture Four dot One to an arbitrary Jacobi matrix of odd order with symmetric spectrum in the next paragraph on page ten of the fixed preprint."
+        },
+        "dependencies": "The registered proposition uses Mathlib finite matrix indices, Hermitian eigenvalues, the matrix exponential and the complex scalar exponential to model the spectrum, evolution and phase from the source.",
+        "domains": "The sites run from zero to the order minus one. Matrix entries are real under their entry constraints. Time, phase and eigenvalues are real and the multiplier witness is integral.",
+        "evidence": {
+          "audit_sha256": "641654612a336046377953bbe773d0bfc117c38708e9a5b969b0d61ceb913de9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80205d9b2d120ca42307a88b3d3e71608b7a91e9dfd663bb5b3c2bef268253ac"
+        },
+        "nonvacuity": "Positive adjacent entries imply the matrix is nonzero. Self-adjointness then gives a nonzero eigenvalue and symmetry supplies a positive eigenvalue. Figure Two shows a chain in the source family that transfers perfectly.",
+        "preparer": "site-publication-338fbfb66166331d0fe9a2ce0b992f5220d3c918",
+        "reviewer": "site-review-v5bXob4CI2u5xS9dYkv_ML9mMi5v7LS4WczKSSZejmk",
+        "source_sha256": "faef85eb7338450b072767b364af2af9c431b219f57974e127ffbfa5bafa7fc7",
+        "target_digest": "6b7415b6f137a4dc6e58557ff0110a9d61d5bc45a8e17ce133cb617ce3023386"
+      },
       "source": {
         "authors": [
           "Mia G. Escobar",
@@ -35,7 +59,7 @@
         "revision": "338fbfb66166331d0fe9a2ce0b992f5220d3c918",
         "sha256": "faef85eb7338450b072767b364af2af9c431b219f57974e127ffbfa5bafa7fc7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b7415b6f137a4dc6e58557ff0110a9d61d5bc45a8e17ce133cb617ce3023386"
     }
   }
