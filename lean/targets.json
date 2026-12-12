@@ -24,6 +24,30 @@
           "value": "该猜想询问整数倍条件能否在所有奇数阶上刻画早期态排除的缺失。十一站点反例否定了充分性，而固定七站点的猜想成立。"
         }
       },
+      "review": {
+        "boundary_cases": "A single site has immediate phase agreement at every positive time and therefore no earliest positive transfer. Time zero and the transfer time lie outside the exclusion interval. Zero and negative eigenvalues lie outside the divisibility condition.",
+        "correspondence": {
+          "conclusion": "The return amplitude at the first site is nonzero at every time strictly before the first positive transfer and after time zero exactly when each positive eigenvalue is an integer multiple of the least positive eigenvalue.",
+          "correspondence": "The finite matrix indices, entry conditions, real eigenvalue enumeration, phase condition on the first column and integer multiplier witnesses encode the same matrix, time interval and two sides of the equivalence in Lean.",
+          "definitions": "Equation One dot One describes the Jacobi matrix. Equation One dot Two and the following remark specify phase transfer between the ends. Definition One dot Three and Equation One dot Four specify early exclusion.",
+          "hypotheses": "The real symmetric matrix has strictly positive nearest neighbour entries and vanishing entries outside the tridiagonal band. Its spectrum is closed under negation and it has a first positive transfer time between the two ends.",
+          "reviewer": "site-review-d_K3m402ROhLOd_x7SJEvumiuIg5Bxa_FA1ormvAwGE",
+          "scope": "The odd order generalization retains both implications for every admissible order. The preceding seven site conjecture and the existence questions about families of examples have their own source locations.",
+          "source_statement": "Page ten of the July 2025 preprint extends Conjecture Four dot One to an arbitrary odd order Jacobi matrix with symmetric spectrum in the immediately following paragraph."
+        },
+        "dependencies": "The Lean target uses Mathlib finite indices, conjugate transpose symmetry, Hermitian eigenvalues, the normed algebra matrix exponential and the complex scalar exponential.",
+        "domains": "Site labels run from zero to the order minus one. The matrix entries are constrained to be real, and eigenvalues, times and phase angles are real. Each multiplier comes from the integers.",
+        "evidence": {
+          "audit_sha256": "5142e72b3fbf94e1caa0fb8b1578325d6db3915b454d7692386319b81c8682ca",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a768c37daffecf1e2216f75abd38da0dd2dc23f46de3a88f4ce96fb497fd0c1f"
+        },
+        "nonvacuity": "Figure Two provides a transfer example in the covered class. Strict positive adjacent entries make every admissible matrix nonzero. A nonzero real symmetric matrix has a nonzero eigenvalue, and symmetry supplies a positive one.",
+        "preparer": "site-publication-94cfbba807a7d97980ca3b0dc43339f6208497fa",
+        "reviewer": "site-review-d_K3m402ROhLOd_x7SJEvumiuIg5Bxa_FA1ormvAwGE",
+        "source_sha256": "be9922135c42d9def2f1016a3a089d8702d4989bb0ce9809da749ea306cbb921",
+        "target_digest": "97782a4b57b8b53a5f9435813f10efb61fa63a699e1a9782069ae8c719250bbb"
+      },
       "source": {
         "authors": [
           "Mia G. Escobar",
@@ -35,7 +59,7 @@
         "revision": "94cfbba807a7d97980ca3b0dc43339f6208497fa",
         "sha256": "be9922135c42d9def2f1016a3a089d8702d4989bb0ce9809da749ea306cbb921"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "97782a4b57b8b53a5f9435813f10efb61fa63a699e1a9782069ae8c719250bbb"
     }
   }

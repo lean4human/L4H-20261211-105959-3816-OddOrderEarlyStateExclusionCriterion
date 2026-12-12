@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd integer $n\\ge 3$, let $J$ be any real symmetric tridiagonal $n\\times n$ matrix",
+      "id": "odd-order",
+      "lean_fragment": "  ∀ (m : ℕ) (J : Matrix (Fin (2 * m + 2 + 1)) (Fin (2 * m + 2 + 1)) ℂ)\n    (hJ : J.IsHermitian) (T : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $J$ be any real symmetric tridiagonal $n\\times n$ matrix with strictly positive entries immediately above and below the diagonal.",
+      "id": "jacobi-class",
+      "lean_fragment": "    (hJ : J.IsHermitian) (T : ℝ),\n    (∀ i j, (J i j).im = 0) →\n    (∀ (i j : Fin (2 * m + 2 + 1)), (i : ℕ) + 1 = (j : ℕ) → 0 < (J i j).re) →\n    (∀ (i j : Fin (2 * m + 2 + 1)),\n      i ≠ j → (i : ℕ) + 1 ≠ (j : ℕ) → (j : ℕ) + 1 ≠ (i : ℕ) → J i j = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the spectrum $\\sigma(J)$ is invariant under $\\lambda\\mapsto-\\lambda$",
+      "id": "spectral-symmetry",
+      "lean_fragment": "    (∀ k, ∃ l, eigenvalues l = -eigenvalues k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index the sites by $0,\\ldots,n-1$ and write $e_j$ for the standard basis vectors. Perfect transfer at a positive time $t$ means that $e^{-\\mathrm{i}tJ}e_0=e^{\\mathrm{i}\\phi}e_{n-1}$ for some $\\phi\\in\\mathbb R$.",
+      "id": "endpoint-transfer",
+      "lean_fragment": "    let evolution : ℝ → Matrix (Fin (2 * m + 2 + 1)) (Fin (2 * m + 2 + 1)) ℂ :=\n      fun t => NormedSpace.exp (t • ((-Complex.I) • J))\n    let perfectTransfer : ℝ → Prop := fun t =>\n      ∃ phase : ℝ, ∀ i : Fin (2 * m + 2 + 1),\n        evolution t i 0 =\n          (if i = Fin.last (2 * m + 2) then Complex.exp (Complex.I * (phase : ℂ)) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The time $T$ satisfies this phase condition, and no time $t$ with $0<t<T$ satisfies it.",
+      "id": "first-transfer-time",
+      "lean_fragment": "    0 < T → perfectTransfer T →\n    (∀ t : ℝ, 0 < t → t < T → ¬ perfectTransfer t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Early state exclusion means that the first-site return amplitude $(e^{-\\mathrm{i}\\tau J})_{00}$ vanishes for some $0<\\tau<T$.",
+      "id": "no-early-exclusion",
+      "lean_fragment": "    ((¬ ∃ τ : ℝ, 0 < τ ∧ τ < T ∧ evolution τ 0 0 = 0) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\lambda_*=\\min\\bigl(\\sigma(J)\\cap(0,\\infty)\\bigr)$.",
+      "id": "least-positive-eigenvalue",
+      "lean_fragment": "      ∃ k₀, 0 < eigenvalues k₀ ∧\n        (∀ k, 0 < eigenvalues k → eigenvalues k₀ ≤ eigenvalues k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl(\\forall \\tau\\in(0,T),\\ (e^{-\\mathrm{i}\\tau J})_{00}\\ne 0\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall \\lambda\\in\\sigma(J)\\cap(0,\\infty),\\ \\exists k\\in\\mathbb Z,\\ \\lambda=k\\lambda_*\\bigr).\n$$",
+      "id": "biconditional",
+      "lean_fragment": "    ((¬ ∃ τ : ℝ, 0 < τ ∧ τ < T ∧ evolution τ 0 0 = 0) ↔\n      ∃ k₀, 0 < eigenvalues k₀ ∧\n        (∀ k, 0 < eigenvalues k → eigenvalues k₀ ≤ eigenvalues k) ∧\n        ∀ k, 0 < eigenvalues k → ∃ z : ℤ, eigenvalues k = (z : ℝ) * eigenvalues k₀)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-94cfbba807a7d97980ca3b0dc43339f6208497fa",
+  "reading": {
+    "en": {
+      "contribution": "This statement records the original extension to all odd orders. It asks whether nonvanishing of the return amplitude before the first transfer is equivalent to every positive eigenvalue being an integer multiple of the least positive eigenvalue.",
+      "credit": "Mia G. Escobar and Valentin Garcia proposed the odd order extension. The preprint names Anastasiia Minenkova as project advisor. The project dossier attributes a later eleven site counterexample to Escobar, Garcia and Minenkova.",
+      "motivation": "When the first site becomes empty before end to end transfer completes, the sender can use it again sooner. The conjecture asks whether the positive eigenvalues determine whether the first site ever becomes empty during that interval.",
+      "statement": "For every odd integer $n\\ge 3$, let $J$ be any real symmetric tridiagonal $n\\times n$ matrix with strictly positive entries immediately above and below the diagonal. Suppose that the spectrum $\\sigma(J)$ is invariant under $\\lambda\\mapsto-\\lambda$ and that the first perfect state transfer from the first site to the last occurs at time $T>0$. Write $\\lambda_*=\\min\\bigl(\\sigma(J)\\cap(0,\\infty)\\bigr)$. Escobar and Garcia conjectured the equivalence\n$$\n\\bigl(\\forall \\tau\\in(0,T),\\ (e^{-\\mathrm{i}\\tau J})_{00}\\ne 0\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall \\lambda\\in\\sigma(J)\\cap(0,\\infty),\\ \\exists k\\in\\mathbb Z,\\ \\lambda=k\\lambda_*\\bigr).\n$$",
+      "title": "Escobar and Garcia’s early state exclusion conjecture for odd-order Jacobi matrices"
+    },
+    "zh": {
+      "contribution": "题面记录原作者对任意奇数阶提出的推广，询问首次完美态转移前回返振幅处处非零，是否等价于每个正特征值都是最小正特征值的整数倍。",
+      "credit": "米娅·G. 埃斯科瓦尔与瓦伦廷·加西亚提出奇数阶推广，原预印本列阿纳斯塔西娅·米年科娃为项目导师。项目档案把后续的十一站点反例归于这三位研究者。",
+      "motivation": "如果转移完成前首站点的回返振幅已经为零，发送端就能提早再次利用首站点。这个猜想询问能否由正特征值判断这种提前出现的零点是否存在。",
+      "statement": "对每个奇整数 $n\\ge 3$，取任意实对称三对角矩阵 $J\\in\\mathbb R^{n\\times n}$，要求紧邻主对角线的上下两条副对角线上的元素严格为正。假设谱 $\\sigma(J)$ 关于零对称，即在 $\\lambda\\mapsto-\\lambda$ 下不变，并且从首站点到末站点的首次完美态转移发生在时刻 $T>0$。记 $\\lambda_*=\\min\\bigl(\\sigma(J)\\cap(0,\\infty)\\bigr)$。埃斯科瓦尔与加西亚猜想下列等价关系成立：\n$$\n\\bigl(\\forall \\tau\\in(0,T),\\ (e^{-\\mathrm{i}\\tau J})_{00}\\ne 0\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall \\lambda\\in\\sigma(J)\\cap(0,\\infty),\\ \\exists k\\in\\mathbb Z,\\ \\lambda=k\\lambda_*\\bigr).\n$$",
+      "title": "埃斯科瓦尔与加西亚关于奇数阶雅可比矩阵的早期态排除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-105959-3816-OddOrderEarlyStateExclusionCriterion",
+  "review_scope": {
+    "boundary_cases": "A single site has immediate phase agreement at every positive time and therefore no earliest positive transfer. Time zero and the transfer time lie outside the exclusion interval. Zero and negative eigenvalues lie outside the divisibility condition.",
+    "correspondence": {
+      "conclusion": "The return amplitude at the first site is nonzero at every time strictly before the first positive transfer and after time zero exactly when each positive eigenvalue is an integer multiple of the least positive eigenvalue.",
+      "correspondence": "The finite matrix indices, entry conditions, real eigenvalue enumeration, phase condition on the first column and integer multiplier witnesses encode the same matrix, time interval and two sides of the equivalence in Lean.",
+      "definitions": "Equation One dot One describes the Jacobi matrix. Equation One dot Two and the following remark specify phase transfer between the ends. Definition One dot Three and Equation One dot Four specify early exclusion.",
+      "hypotheses": "The real symmetric matrix has strictly positive nearest neighbour entries and vanishing entries outside the tridiagonal band. Its spectrum is closed under negation and it has a first positive transfer time between the two ends.",
+      "reviewer": "site-review-d_K3m402ROhLOd_x7SJEvumiuIg5Bxa_FA1ormvAwGE",
+      "scope": "The odd order generalization retains both implications for every admissible order. The preceding seven site conjecture and the existence questions about families of examples have their own source locations.",
+      "source_statement": "Page ten of the July 2025 preprint extends Conjecture Four dot One to an arbitrary odd order Jacobi matrix with symmetric spectrum in the immediately following paragraph."
+    },
+    "dependencies": "The Lean target uses Mathlib finite indices, conjugate transpose symmetry, Hermitian eigenvalues, the normed algebra matrix exponential and the complex scalar exponential.",
+    "domains": "Site labels run from zero to the order minus one. The matrix entries are constrained to be real, and eigenvalues, times and phase angles are real. Each multiplier comes from the integers.",
+    "nonvacuity": "Figure Two provides a transfer example in the covered class. Strict positive adjacent entries make every admissible matrix nonzero. A nonzero real symmetric matrix has a nonzero eigenvalue, and symmetry supplies a positive one.",
+    "preparer": "site-publication-94cfbba807a7d97980ca3b0dc43339f6208497fa",
+    "reviewer": "site-review-d_K3m402ROhLOd_x7SJEvumiuIg5Bxa_FA1ormvAwGE",
+    "source_sha256": "be9922135c42d9def2f1016a3a089d8702d4989bb0ce9809da749ea306cbb921",
+    "target_digest": "97782a4b57b8b53a5f9435813f10efb61fa63a699e1a9782069ae8c719250bbb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mia G. Escobar",
+      "Valentin Garcia"
+    ],
+    "locator": "Section Four, page ten, in the paragraph immediately following Conjecture Four dot One. The definitions are in Section One, on pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Escobar and Garcia proposed the extension and list Anastasiia Minenkova as project advisor. The project dossier credits the later work by Escobar, Garcia and Minenkova with an eleven-site counterexample. 原文作者为埃斯科瓦尔与加西亚，米年科娃列为项目导师。项目档案将十一站点反例归于三人的后续论文。",
+    "revision": "94cfbba807a7d97980ca3b0dc43339f6208497fa",
+    "sha256": "be9922135c42d9def2f1016a3a089d8702d4989bb0ce9809da749ea306cbb921"
+  },
+  "source_digest": "be9922135c42d9def2f1016a3a089d8702d4989bb0ce9809da749ea306cbb921",
+  "sources": {
+    "README.md": {
+      "sha256": "be9922135c42d9def2f1016a3a089d8702d4989bb0ce9809da749ea306cbb921"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (J : Matrix (Fin (2 * m + 2 + 1)) (Fin (2 * m + 2 + 1)) ℂ)\n    (hJ : J.IsHermitian) (T : ℝ),\n    (∀ i j, (J i j).im = 0) →\n    (∀ (i j : Fin (2 * m + 2 + 1)), (i : ℕ) + 1 = (j : ℕ) → 0 < (J i j).re) →\n    (∀ (i j : Fin (2 * m + 2 + 1)),\n      i ≠ j → (i : ℕ) + 1 ≠ (j : ℕ) → (j : ℕ) + 1 ≠ (i : ℕ) → J i j = 0) →\n    let eigenvalues : Fin (2 * m + 2 + 1) → ℝ := hJ.eigenvalues\n    let evolution : ℝ → Matrix (Fin (2 * m + 2 + 1)) (Fin (2 * m + 2 + 1)) ℂ :=\n      fun t => NormedSpace.exp (t • ((-Complex.I) • J))\n    let perfectTransfer : ℝ → Prop := fun t =>\n      ∃ phase : ℝ, ∀ i : Fin (2 * m + 2 + 1),\n        evolution t i 0 =\n          (if i = Fin.last (2 * m + 2) then Complex.exp (Complex.I * (phase : ℂ)) else 0)\n    (∀ k, ∃ l, eigenvalues l = -eigenvalues k) →\n    0 < T → perfectTransfer T →\n    (∀ t : ℝ, 0 < t → t < T → ¬ perfectTransfer t) →\n    ((¬ ∃ τ : ℝ, 0 < τ ∧ τ < T ∧ evolution τ 0 0 = 0) ↔\n      ∃ k₀, 0 < eigenvalues k₀ ∧\n        (∀ k, 0 < eigenvalues k → eigenvalues k₀ ≤ eigenvalues k) ∧\n        ∀ k, 0 < eigenvalues k → ∃ z : ℤ, eigenvalues k = (z : ℝ) * eigenvalues k₀)\n",
+    "state": "preparing",
+    "target_digest": "97782a4b57b8b53a5f9435813f10efb61fa63a699e1a9782069ae8c719250bbb"
+  },
+  "target_id": "proposition"
+}
