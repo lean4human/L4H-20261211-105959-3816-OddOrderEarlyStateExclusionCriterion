@@ -32,11 +32,11 @@
         "locator": "Section Four, page ten, in the paragraph immediately following Conjecture Four dot One. The definitions are in Section One, on pages one and two.",
         "path": "README.md",
         "prior_credit": "Escobar and Garcia proposed the extension and list Anastasiia Minenkova as project advisor. The project dossier credits the later work by Escobar, Garcia and Minenkova with an eleven-site counterexample. 原文作者为埃斯科瓦尔与加西亚，米年科娃列为项目导师。项目档案将十一站点反例归于三人的后续论文。",
-        "revision": "338fbfb66166331d0fe9a2ce0b992f5220d3c918",
-        "sha256": "faef85eb7338450b072767b364af2af9c431b219f57974e127ffbfa5bafa7fc7"
+        "revision": "94cfbba807a7d97980ca3b0dc43339f6208497fa",
+        "sha256": "be9922135c42d9def2f1016a3a089d8702d4989bb0ce9809da749ea306cbb921"
       },
       "state": "preparing",
-      "target_digest": "6b7415b6f137a4dc6e58557ff0110a9d61d5bc45a8e17ce133cb617ce3023386"
+      "target_digest": "97782a4b57b8b53a5f9435813f10efb61fa63a699e1a9782069ae8c719250bbb"
     }
   }
 }
