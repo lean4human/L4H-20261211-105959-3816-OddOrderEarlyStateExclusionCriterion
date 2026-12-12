@@ -6,9 +6,9 @@ def wishpool_target_prop : Prop :=
   ∀ (m : ℕ) (J : Matrix (Fin (2 * m + 2 + 1)) (Fin (2 * m + 2 + 1)) ℂ)
     (hJ : J.IsHermitian) (T : ℝ),
     (∀ i j, (J i j).im = 0) →
-    (∀ i j, (i : ℕ) + 1 = (j : ℕ) → 0 < (J i j).re) →
-    (∀ i j, i ≠ j → (i : ℕ) + 1 ≠ (j : ℕ) → (j : ℕ) + 1 ≠ (i : ℕ) →
-      J i j = 0) →
+    (∀ (i j : Fin (2 * m + 2 + 1)), (i : ℕ) + 1 = (j : ℕ) → 0 < (J i j).re) →
+    (∀ (i j : Fin (2 * m + 2 + 1)),
+      i ≠ j → (i : ℕ) + 1 ≠ (j : ℕ) → (j : ℕ) + 1 ≠ (i : ℕ) → J i j = 0) →
     let eigenvalues : Fin (2 * m + 2 + 1) → ℝ := hJ.eigenvalues
     let evolution : ℝ → Matrix (Fin (2 * m + 2 + 1)) (Fin (2 * m + 2 + 1)) ℂ :=
       fun t => NormedSpace.exp (t • ((-Complex.I) • J))
